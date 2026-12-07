@@ -24,6 +24,9 @@
 .kikigasane-track{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 64px)/3);gap:32px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--brass) transparent;padding-bottom:12px}
 .kikigasane-card{margin:0;min-width:0;scroll-snap-align:start}
 .kikigasane-card img{width:100%;height:auto;object-fit:contain}
+.kikigasane-card figcaption{display:grid;gap:4px;padding:10px 8px 0;text-align:center;line-height:1.6;color:var(--ink)}
+.kikigasane-card figcaption strong{font:600 17px/1.6 var(--serif)}
+.kikigasane-card figcaption span{font-size:14px;overflow-wrap:anywhere}
 .kikigasane-track:focus-visible,.kikigasane-controls button:focus-visible{outline:2px solid var(--indigo);outline-offset:4px}
 @media(max-width:850px){.kikigasane-track{grid-auto-columns:calc((100% - 20px)/2);gap:20px}}
 @media(max-width:600px){.kikigasane-carousel .collection-heading{align-items:center;flex-wrap:wrap}.kikigasane-track{grid-auto-columns:86%;gap:16px}}
