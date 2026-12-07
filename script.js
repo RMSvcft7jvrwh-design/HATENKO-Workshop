@@ -196,7 +196,6 @@ document.querySelectorAll('[data-walk]').forEach(el=>el.addEventListener('click'
   document.getElementById('modalClose').focus({preventScroll:true});
   const resetModalScroll=()=>{
     modal.querySelector('.modal-box').scrollTop=0;
-    modal.querySelector('.modal-reading').scrollTop=0;
   };
   resetModalScroll();
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
