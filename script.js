@@ -162,7 +162,7 @@ const modal=document.getElementById('walkModal');const close=()=>{modal.hidden=t
 document.querySelectorAll('[data-walk]').forEach(el=>el.addEventListener('click',()=>{
   const w=walks[el.dataset.walk];
   const mapImage=document.getElementById('walkRouteMapImage');
-  mapImage.src='assets/photos/walk/course-maps/asakusa-'+({classic:'monzen',alley:'nukeura',river:'kashi'}[el.dataset.walk])+'.png';
+  mapImage.src='assets/photos/walk/course-maps/asakusa-'+({classic:'monzen',alley:'nukeura',river:'kashi'}[el.dataset.walk])+'.webp';
   mapImage.alt=w.title+'コースの地図';
   document.getElementById('walkRouteMapCaption').textContent=w.title+'コース';
   const photos=document.getElementById('modalWalkPhotos');
