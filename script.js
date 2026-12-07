@@ -158,9 +158,28 @@ const walkPhotoTemplates={classic:`<figure><img src="assets/photos/walk/01_monze
   <figure><img src="assets/photos/walk/03_kashi/kashi_sumida_river_skytree_01.png" alt="隅田川と橋の向こうにそびえる東京スカイツリー" loading="lazy"><figcaption>隅田川と東京スカイツリー</figcaption></figure>
   <figure><img src="assets/photos/walk/03_kashi/suimon.jpeg" alt="水路に設けられた水門の風景" width="900" height="1200" loading="lazy"><figcaption>水門の風景</figcaption></figure>
 `};
+// Use at most three waypoints so the reference routes also work in mobile browsers.
+const walkDirections={
+  classic:{destination:'浅草寺 本堂 東京都台東区浅草',via:['雷門 東京都台東区浅草','仲見世通り 東京都台東区浅草','宝蔵門 東京都台東区浅草']},
+  alley:{destination:'浅草演芸ホール 東京都台東区浅草',via:['伝法院通り 東京都台東区浅草','たぬき通り 東京都台東区浅草','浅草六区通り 東京都台東区浅草']},
+  river:{destination:'吾妻橋 隅田川 東京都',via:['浅草寺 二天門 東京都台東区浅草','桜橋 隅田川 東京都','長命寺桜もち 東京都墨田区向島5-1-14']}
+};
+function setWalkDirections(key,title){
+  const link=document.getElementById('walkDirections'), route=walkDirections[key];
+  link.hidden=!route;
+  if(!route){link.removeAttribute('href');return;}
+  const url=new URL('https://www.google.com/maps/dir/');
+  url.search=new URLSearchParams({
+    api:'1',origin:'inimu STORE 浅草店 東京都台東区浅草2-1-5',
+    destination:route.destination,travelmode:'walking',waypoints:route.via.join('|')
+  });
+  link.href=url.href;
+  link.setAttribute('aria-label',title+'コースの参考徒歩ルートをGoogleマップで見る（新しいタブ）');
+}
 const modal=document.getElementById('walkModal');const close=()=>{modal.hidden=true;document.body.style.overflow=''};
 document.querySelectorAll('[data-walk]').forEach(el=>el.addEventListener('click',()=>{
   const w=walks[el.dataset.walk];
+  setWalkDirections(el.dataset.walk,w.title);
   const mapImage=document.getElementById('walkRouteMapImage');
   mapImage.src='assets/photos/walk/course-maps/asakusa-'+({classic:'monzen',alley:'nukeura',river:'kashi'}[el.dataset.walk])+'.webp';
   mapImage.alt=w.title+'コースの地図';
